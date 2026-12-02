@@ -16,6 +16,9 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
   }
 
+  // legal pages on a phone: the document tabs scroll sideways, so bring the current one into view
+  document.querySelector('.links.static [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+
   // ---- reveal on scroll
   const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px' });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));

@@ -43,13 +43,17 @@ p { margin: 0; }
 @media (max-width: 860px) {
   .menu { display: block; }
   .links:not(.static) { position: absolute; top: calc(100% + 8px); left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 4px; padding: 12px;
-    background: rgba(6, 8, 22, .92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 20px; border: 1px solid rgba(255,255,255,.1);
+    background: #0c0e1f; border-radius: 20px; border: 1px solid rgba(255,255,255,.1);
     opacity: 0; transform: translateY(-8px) scale(.98); pointer-events: none; transition: opacity .25s, transform .25s var(--ease); }
   .links:not(.static) a { padding: 12px 14px; border-radius: 12px; }
   .links:not(.static) .cta { text-align: center; margin-top: 6px; }
   .nav.open .links { opacity: 1; transform: none; pointer-events: auto; }
   .nav.open { background: rgba(6, 8, 22, .72); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .links.static { gap: 14px; font-size: 13px; overflow-x: auto; }
+  /* legal pages: brand on the first row, the documents on a second row that scrolls sideways */
+  .nav.solid { flex-wrap: wrap; row-gap: 6px; }
+  .links.static { flex: 1 0 100%; gap: 18px; font-size: 14px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .links.static::-webkit-scrollbar { display: none; }
+  .links.static a { flex: none; }
 }
 
 /* ------------------------------------------------ hero */
@@ -96,7 +100,7 @@ p { margin: 0; }
   .ctas { justify-content: center; }
   .float.f1 { left: 4%; } .float.f2 { right: 4%; }
 }
-@media (max-width: 560px) { .float { display: none; } .m-screen { font-size: 13px; } .m-screen { font-size: 13px; } .m-screen .a-row time { width: 4.9em; } .a-month b { font-size: 1.6em; white-space: nowrap; } }
+@media (max-width: 560px) { .float { display: none; } .m-screen { font-size: 13px; } .tile { padding-left: 20px; padding-right: 20px; } .m-screen .a-row time { width: 4.9em; } .a-month b { font-size: 1.6em; white-space: nowrap; } }
 
 /* ------------------------------------------------ app look (SEED "덜어냄", light): shared by the phone and the tile screens.
    1em is the app's 16pt body text, so sizes below are the app's points ÷ 16. Tokens from lib/ui/seed.dart. */
@@ -235,7 +239,7 @@ p { margin: 0; }
 .tile > p { opacity: .86; font-size: 17px; max-width: 30em; }
 .js [data-reveal] .tile { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease) calc(var(--i) * 120ms), transform .8s var(--ease) calc(var(--i) * 120ms), box-shadow .5s; }
 .js [data-reveal].in .tile { opacity: 1; transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-@media (max-width: 860px) { .tiles { grid-template-columns: 1fr; } .tile { min-height: 500px; } }
+@media (max-width: 860px) { .tiles { grid-template-columns: minmax(0, 1fr); } .tile { min-height: 500px; } }
 
 /* app screens inside tiles: a turn of the conversation, or a page of the app */
 .mini { align-self: end; margin-top: 12px; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
